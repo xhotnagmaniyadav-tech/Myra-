@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagmani-Yadav Weds MYARA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #fdf5e6;
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Video style background */
+        .main-container {
+            width: 100%;
+            max-width: 450px; /* Mobile View Style */
+            height: 90vh;
+            background: #fff;
+            position: relative;
+            border: 8px solid #d4af37;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            background-image: url('https://www.transparenttextures.com/patterns/cream-paper.png');
+        }
+
+        /* Royal Arch Design */
+        .arch-frame {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 20px solid transparent;
+            border-image: url('https://i.imgur.com/8X5iM5T.png') 30 stretch; /* Royal border substitute */
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .flower-top {
+            width: 150px;
+            position: absolute;
+            top: -20px;
+            animation: fadeInDown 2s;
+        }
+
+        .join-us {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            color: #888;
+            margin-top: 20px;
+        }
+
+        .sub-text {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin: 10px 0;
+            color: #555;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #b38b6d;
+            margin: 10px 0;
+            animation: zoomIn 1.5s;
+        }
+
+        .weds {
+            font-size: 1.2rem;
+            color: #d4af37;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .date-box {
+            border-top: 1px solid #d4af37;
+            border-bottom: 1px solid #d4af37;
+            padding: 15px 0;
+            margin: 30px 0;
+            width: 80%;
+            text-align: center;
+        }
+
+        .date-box h2 {
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .lotus-bg {
+            position: absolute;
+            bottom: 0;
+            width: 110%;
+            height: 150px;
+            background: url('https://i.imgur.com/uR1uO6I.png') bottom center no-repeat;
+            background-size: contain;
+            opacity: 0.8;
+            animation: fadeInUp 2s;
+        }
+
+        /* Developer Color Change Name */
+        .dev-name {
+            position: absolute;
+            bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 10;
+            animation: colorShift 5s infinite linear;
+        }
+
+        @keyframes colorShift {
+            0% { color: #ff0000; }
+            25% { color: #d4af37; }
+            50% { color: #ff0077; }
+            75% { color: #008080; }
+            100% { color: #ff0000; }
+        }
+
+        /* Music Button */
+        .music-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #d4af37;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-container animate__animated animate__fadeIn">
+        <div class="arch-frame"></div>
+        
+        <div class="music-control" onclick="toggleMusic()">🎵</div>
+
+        <p class="join-us animate__animated animate__fadeInDown">Join Us</p>
+        <p class="sub-text">Together with our loved families<br>celebrating our wedding</p>
+
+        <h1 class="animate__animated animate__zoomIn">Nagmani-Yadav</h1>
+        <div class="weds">&</div>
+        <h1 class="animate__animated animate__zoomIn" style="animation-delay: 0.5s;">MYARA</h1>
+
+        <div class="date-box animate__animated animate__fadeInUp" style="animation-delay: 1s;">
+            <p style="font-size: 0.9rem;">SAVE THE DATE</p>
+            <h2>MAY 21, 2026</h2>
+            <p style="margin-top: 5px;">THURSDAY | 5:00 PM onwards</p>
+        </div>
+
+        <p style="font-size: 0.8rem; padding: 0 20px;">Aapka Swagat Hai Hamari Is Shubh Ghadi Mein!</p>
+
+        <div class="lotus-bg"></div>
+
+        <div class="dev-name">
+            Developed by: Nagmani-Yadav
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let music = document.getElementById("bgMusic");
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+            } else {
+                music.pause();
+            }
+        }
+
+        // Card ko click karne par audio start karne ka option (Chrome policy ke liye)
+        document.body.addEventListener('click', function() {
+            // music.play(); // Agar aap auto-play chahte hain
+        }, {once: true});
+    </script>
+</body>
+</html>
